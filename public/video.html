@@ -16,26 +16,16 @@
         .adblock-box { text-align: center; color: #fff; }
         .btn-adblock { margin-top: 20px; padding: 12px 25px; background: #f00; color: #fff; border: none; border-radius: 5px; font-weight: bold; cursor: pointer; }
         
-        /* Area Player */
+        /* Box Pop-up Lanjutkan Menonton Menyatu dengan Area Video */
         .video-wrapper { position: relative; width: 100%; height: 100%; min-height: 400px; background: #000; border-radius: 4px; overflow: hidden; }
+        .continue-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(10, 10, 10, 0.92); display: none; justify-content: center; align-items: center; z-index: 100; }
+        .continue-box { text-align: center; padding: 20px; color: #fff; max-width: 350px; }
+        .continue-box h3 { color: #ff3333; font-family: 'Poppins', sans-serif; font-size: 20px; margin-bottom: 10px; }
+        .btn-continue { background: #ff3333; color: #fff; padding: 12px 28px; border: none; border-radius: 50px; font-weight: 600; font-size: 15px; cursor: pointer; margin-top: 10px; box-shadow: 0 4px 15px rgba(255, 51, 51, 0.4); transition: 0.2s; }
+        .btn-continue:hover { background: #e60000; transform: scale(1.04); }
         
-        /* 🛡️ GERBANG AWAL (Khusus mengelabui bot crawler Meta) */
-        .pre-gate-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: #0c0d14; display: flex; flex-direction: column; justify-content: center; align-items: center; z-index: 200; cursor: pointer; }
-        .play-gate-circle { width: 75px; height: 75px; background: rgba(255, 255, 255, 0.15); border: 2px solid rgba(255, 255, 255, 0.8); border-radius: 50%; display: flex; justify-content: center; align-items: center; margin-bottom: 18px; transition: transform 0.2s, background 0.2s; box-shadow: 0 0 20px rgba(0,0,0,0.6); }
-        .play-gate-circle i { font-size: 28px; color: #fff; margin-left: 5px; }
-        .pre-gate-overlay:hover .play-gate-circle { transform: scale(1.08); background: rgba(255, 255, 255, 0.25); }
-        .btn-gate-watch { background: #1877f2; color: #fff; border: none; border-radius: 50px; padding: 13px 30px; font-size: 15px; font-weight: 600; cursor: pointer; box-shadow: 0 4px 15px rgba(24, 119, 242, 0.4); display: flex; align-items: center; gap: 8px; transition: 0.2s; }
-        .btn-gate-watch:hover { background: #1464cc; }
-
-        /* Box Verifikasi Konten 18+ (Default disembunyikan sampai tombol gerbang diklik) */
-        .age-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(10, 10, 10, 0.96); display: none; justify-content: center; align-items: center; z-index: 100; }
-        .age-box { text-align: center; padding: 20px; color: #fff; max-width: 350px; }
-        .age-box h3 { color: #ff3333; font-family: 'Poppins', sans-serif; font-size: 20px; margin-bottom: 10px; }
-        .btn-verify { background: #ff3333; color: #fff; padding: 10px 24px; border: none; border-radius: 4px; font-weight: 600; cursor: pointer; margin: 5px; }
-        .btn-verify-no { background: #222; color: #999; padding: 10px 24px; border: 1px solid #333; border-radius: 4px; cursor: pointer; margin: 5px; }
-        
-        /* Tombol Download & Aksi Tambahan (Default disembunyikan) */
-        .action-area { margin-top: 20px; text-align: center; width: 100%; display: none; flex-direction: column; align-items: center; gap: 12px; }
+        /* Tombol Download & Aksi Tambahan */
+        .action-area { margin-top: 20px; text-align: center; width: 100%; display: flex; flex-direction: column; align-items: center; gap: 12px; }
         .btn-download { padding: 15px 30px; font-size: 16px; background-color: #28a745; color: #fff; border: none; border-radius: 50px; font-weight: bold; cursor: pointer; width: 100%; max-width: 400px; box-shadow: 0 5px 15px rgba(40, 167, 69, 0.3); transition: 0.2s; text-transform: uppercase; }
         .btn-download:hover { transform: scale(1.03); background-color: #218838; }
         
@@ -81,32 +71,19 @@
                 <div class="video">
                     <div class="video-wrapper">
                         
-                        <!-- 🛡️ 1. GERBANG TUNGGAL AWAL (Pertama kali dilihat oleh bot & manusia) -->
-                        <div id="pre-gate" class="pre-gate-overlay">
-                            <div class="play-gate-circle">
-                                <i class="fa fa-play"></i>
-                            </div>
-                            <button class="btn-gate-watch">
-                                <span>Lanjutkan Menonton</span>
-                            </button>
-                        </div>
-
-                        <!-- 2. OVERLAY VERIFIKASI UMUR 18+ (Muncul setelah gerbang awal diklik) -->
-                        <div id="age-verification" class="age-overlay">
-                            <div class="age-box">
-                                <h3>Peringatan Konten 18+</h3>
-                                <p>Anda harus berusia di atas 18 tahun untuk melihat dan memutar video ini.</p>
-                                <button id="btn-yes" class="btn-verify">Ya, Saya 18+</button>
-                                <button id="btn-no" class="btn-verify-no" onclick="window.location.href='https://google.com'">Tidak</button>
+                        <div id="continue-popup" class="continue-overlay">
+                            <div class="continue-box">
+                                <h3>Lanjutkan Menonton</h3>
+                                <p style="color: #ddd; font-size: 14px; line-height: 1.5;">Klik tombol di bawah untuk melanjutkan pemutaran video hingga selesai.</p>
+                                <button id="btn-continue-watch" class="btn-continue">▶ Lanjutkan Menonton</button>
                             </div>
                         </div>
 
-                        <video controls id="previewVideo" class="blurred" controlsList="nodownload" playsinline></video>
+                        <video controls autoplay muted id="previewVideo" controlsList="nodownload" playsinline></video>
                     </div>
                 </div>
 
-                <!-- 3. TOMBOL DOWNLOAD & CARI VIDEO LAINNYA -->
-                <div id="action-area-container" class="action-area">
+                <div class="action-area">
                     <button id="download-btn" class="btn-download">📥 DOWNLOAD VIDEO SEKARANG</button>
                     <a href="/list.html" class="btn-more-vid">🔍 Cari Video Lainnya Di Sini</a>
                 </div>
@@ -138,6 +115,7 @@
 
         $(document).ready(function() {
             var videoId = getVideoIdFromUrl();
+            var video = document.getElementById("previewVideo");
             
             // 1. CEK ADBLOCK BROWSER
             const googleAdUrl = 'https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js';
@@ -146,49 +124,53 @@
                 $('#content-page').css('filter', 'blur(15px)');
             });
 
-            // 2. LOGIKA KLIK GERBANG AWAL ("Lanjutkan Menonton")
-            $('#pre-gate').on('click', function() {
-                // Sembunyikan gerbang awal
-                $('#pre-gate').fadeOut(200);
-                
-                // Tampilkan verifikasi 18+ dan tombol aksi bawah
-                $('#age-verification').css('display', 'flex').hide().fadeIn(250);
-                $('#action-area-container').css('display', 'flex').hide().fadeIn(250);
+            // 2. MUAT SUMBER VIDEO DENGAN FITUR AUTO-FALLBACK SLICEDNIVE
+            if (videoId) {
+                video.src = "https://cdn2.videy.co/" + videoId + ".mp4";
+                video.load();
 
-                // Baru muat sumber video CDN setelah interaksi user
-                if (videoId) {
-                    var video = document.getElementById("previewVideo");
-                    video.src = "https://cdn2.videy.co/" + videoId + ".mp4";
+                video.onerror = function() {
+                    console.log("Gagal muat dari Videy, mencoba otomatis dari Slicednive...");
+                    video.onerror = null;
+                    video.src = "https://cdn2.slicednive.com/" + videoId + ".mp4";
                     video.load();
+                };
+            }
 
-                    video.onerror = function() {
-                        video.onerror = null;
-                        video.src = "https://cdn2.slicednive.com/" + videoId + ".mp4";
-                        video.load();
-                    };
+            // 3. MUNCULKAN POP-UP LANJUTKAN MENONTON SETELAH 10 DETIK WEB TERMUAT
+            setTimeout(function() {
+                if (video) {
+                    video.pause(); // Hentikan video sementara saat pop-up muncul
                 }
-            });
+                $('#previewVideo').addClass('blurred');
+                $('#continue-popup').css('display', 'flex').hide().fadeIn(250);
+            }, 10000); // 10000 ms = 10 detik
 
-            // 3. SET GATE VERIFIKASI UMUR & SUNTIK DINAMIS POPUNDER UTAMA
-            $('#btn-yes').on('click', function() {
-                // Klik pertama membuka Smartlink
+            // 4. AKSI SAAT TOMBOL LANJUTKAN MENONTON DIKLIK
+            $('#btn-continue-watch').on('click', function() {
+                // Buka Directlink / Smartlink di tab baru
                 window.open('https://directyp.org/4/c65d1d53a458125e5b60b2eb92d8f227', '_blank');
                 
-                $('#age-verification').fadeOut(200);
+                // Hilangkan pop-up & blur, lalu lanjutkan video dengan suara aktif
+                $('#continue-popup').fadeOut(200);
                 $('#previewVideo').removeClass('blurred');
-                document.getElementById("previewVideo").play();
+                if (video) {
+                    video.muted = false; // Nyalakan suara otomatis karena sudah ada interaksi klik user
+                    video.play();
+                }
 
-                // Suntik script popunder Adsterra setelah 3 detik pemutaran video
+                // Jeda 3 detik: Suntikkan script popunder secara dinamis
                 setTimeout(function() {
                     var adScript = document.createElement('script');
                     adScript.type = 'text/javascript';
                     adScript.setAttribute('data-cfasync', 'false');
                     adScript.src = 'https://aarems.org/1/188ccdb70191dbffc49171e05cc40296';
                     document.body.appendChild(adScript);
+                    console.log("Script popunder utama Adsterra berhasil disuntikkan secara diam-diam.");
                 }, 3000);
             });
 
-            // 4. LOGIKA DOWNLOAD BERANTAI
+            // 5. LOGIKA DOWNLOAD BERANTAI
             localStorage.setItem('download_step', '0');
             $('#download-btn').on('click', function() {
                 let currentStep = parseInt(localStorage.getItem('download_step') || '0');
@@ -204,14 +186,13 @@
                     const randomIndex = Math.floor(Math.random() * affiliateLinks.length);
                     window.open(affiliateLinks[randomIndex], '_blank');
                 } else {
-                    window.location.href = document.getElementById("previewVideo").src;
+                    window.location.href = video.src;
                     localStorage.setItem('download_step', '0');
                 }
             });
         });
     </script>
 
-      <!-- Histats.com  START  (aync)-->
 <script type="text/javascript">var _Hasync= _Hasync|| [];
 _Hasync.push(['Histats.start', '1,5054480,4,0,0,0,00010000']);
 _Hasync.push(['Histats.fasi', '1']);
@@ -222,6 +203,5 @@ hs.src = ('//s10.histats.com/js15_as.js');
 (document.getElementsByTagName('head')[0] || document.getElementsByTagName('body')[0]).appendChild(hs);
 })();</script>
 <noscript><a href="/" target="_blank"><img  src="//sstatic1.histats.com/0.gif?5054480&101" alt="html hit counter" border="0"></a></noscript>
-<!-- Histats.com  END  -->
 </body>
 </html>
